@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://8tru8qp5abal"]
+
+[ext_resource type="Script" uid="uid://dj4mrn23t4ktv" path="res://src/ui/debate_screen.gd" id="1"]
+
+[node name="DebateScreen" type="Control" unique_id=2020210536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")

@@ -1,0 +1,50 @@
+{
+ "pawn": {
+  "name": "Пешка",
+  "glyph": "♙",
+  "move": "pawn",
+  "slots": 3,
+  "move_bonus": 1,
+  "desc": "Ход только по прямой."
+ },
+ "knight": {
+  "name": "Конь",
+  "glyph": "♘",
+  "move": "knight",
+  "slots": 4,
+  "move_bonus": 0,
+  "desc": "Прыжок через гекс."
+ },
+ "bishop": {
+  "name": "Слон",
+  "glyph": "♗",
+  "move": "bishop",
+  "slots": 4,
+  "move_bonus": 0,
+  "desc": "Длинный ход по диагональным коридорам."
+ },
+ "rook": {
+  "name": "Ладья",
+  "glyph": "♖",
+  "move": "rook",
+  "slots": 4,
+  "move_bonus": 0,
+  "desc": "Длинный ход по прямым галереям."
+ },
+ "queen": {
+  "name": "Ферзь",
+  "glyph": "♕",
+  "move": "queen",
+  "slots": 5,
+  "move_bonus": 0,
+  "desc": "Свободное движение."
+ },
+ "king": {
+  "name": "Король",
+  "glyph": "♔",
+  "move": "queen",
+  "slots": 5,
+  "move_bonus": 0,
+  "desc": "Финальная форма для дуэли с Королём Разиэлем."
+ }
+}

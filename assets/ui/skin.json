@@ -1,0 +1,12 @@
+{
+	"_doc": "9-slice per sprite (design/UI_ART_SPRITES.md): margin = untouched border in px [left, top, right, bottom] or one number; content = text padding; tile = repeat edges instead of stretching; font / font_disabled = button text colour (font on a panel = text colour on it). Missing entry: margin 12.",
+	"menu_panel": {"margin": 24, "content": 24},
+	"dialog_box": {"margin": 22, "content": [30, 22, 30, 22], "tile": true, "font": "#2e2014"},
+	"dialog_box_small": {"margin": 13, "content": [18, 12, 18, 12], "tile": true, "font": "#2e2014"},
+	"hud_panel": {"margin": 13, "content": [18, 14, 18, 14], "tile": true},
+	"dialog_name_plate": {"margin": 13, "content": [18, 8, 18, 8], "tile": true},
+	"battle_tip_box": {"margin": 12, "content": 10},
+	"battle_hp_frame": {"margin": [6, 4, 6, 4], "content": 0},
+	"battle_hp_fill_hero": {"margin": [6, 4, 6, 4], "content": 0},
+	"battle_hp_fill_enemy": {"margin": [6, 4, 6, 4], "content": 0}
+}

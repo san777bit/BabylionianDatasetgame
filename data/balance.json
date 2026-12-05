@@ -1,0 +1,32 @@
+{
+ "start_books": [
+  "first_page"
+ ],
+ "hero_clarity": 30,
+ "guardian_bonus": 5,
+ "shelf_max": 5,
+ "base_argument": 5,
+ "base_alibi": 7,
+ "win_heal": 1,
+ "drop_chance": 0.3,
+ "ricochet_base": 0.5,
+ "heavy_cap": 0.4,
+ "reach_steps": 2,
+ "wind_step": 4,
+ "wind_cap": 12,
+ "wind_low": 8,
+ "wind_reset": 15,
+ "base_question": 3,
+ "base_rethink": 7,
+ "rethink_books": 1.0,
+ "rethink_uses": 2,
+ "irritate_damage": 3,
+ "algo_mult": 1.5,
+ "algo_charges": 3,
+ "decrypt_shield": 0.5,
+ "muddle_penalty": 3,
+ "muddle_turns": 2,
+ "mute_turns": 2,
+ "line_step": 0.25,
+ "line_cap": 3
+}

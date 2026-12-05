@@ -1,0 +1,531 @@
+{
+ "bully": {
+  "name": "Задира",
+  "glyph": "♟",
+  "color": "#c9b58a",
+  "books": [
+   "street_rhetoric",
+   "travellers_notes"
+  ],
+  "clarity": 20,
+  "program": [
+   {
+    "t": "attack",
+    "n": 5
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 10
+   }
+  ],
+  "actions": 1,
+  "intro": "Задира замахивается раньше, чем думает.",
+  "portrait": "f_pilgrim"
+ },
+ "shieldbearer": {
+  "name": "Щитоносец",
+  "glyph": "♜",
+  "color": "#9aa0aa",
+  "books": [
+   "archive_ledger",
+   "doubt_manual"
+  ],
+  "clarity": 22,
+  "program": [
+   {
+    "t": "shield",
+    "n": 8
+   },
+   {
+    "t": "attack",
+    "n": 6
+   },
+   {
+    "t": "attack",
+    "n": 6
+   }
+  ],
+  "actions": 1,
+  "intro": "Щитоносец прячется за карточным каталогом.",
+  "portrait": "f_skeptic"
+ },
+ "arsonist": {
+  "name": "Поджигатель",
+  "glyph": "♜",
+  "color": "#b5492f",
+  "books": [
+   "purge_order",
+   "ash_pamphlet"
+  ],
+  "clarity": 22,
+  "program": [
+   {
+    "t": "attack",
+    "n": 6
+   },
+   {
+    "t": "purge",
+    "n": 5
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 9
+   }
+  ],
+  "actions": 1,
+  "intro": "Поджигатель держит факел над вашей Полкой.",
+  "portrait": "f_purifier"
+ },
+ "babbler": {
+  "name": "Скороговорка",
+  "glyph": "♟",
+  "color": "#c9a64a",
+  "books": [
+   "cipher_primer",
+   "book_of_numbers"
+  ],
+  "clarity": 24,
+  "program": [
+   {
+    "t": "muddle",
+    "n": 4,
+    "hits": 2
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "attack",
+    "n": 4,
+    "hits": 2
+   }
+  ],
+  "actions": 1,
+  "intro": "Скороговорка договаривает вашу фразу, не дослушав.",
+  "portrait": "f_cipher"
+ },
+ "heavyweight": {
+  "name": "Тяжеловес",
+  "glyph": "♞",
+  "color": "#7f9fb5",
+  "books": [
+   "geometry_halls",
+   "treatise_order"
+  ],
+  "clarity": 30,
+  "program": [
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 12
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 12
+   }
+  ],
+  "actions": 1,
+  "intro": "Тяжеловес двигается медленно, зато бьёт так, что дрожат полки.",
+  "portrait": "f_pilgrim"
+ },
+ "echo": {
+  "name": "Эхо",
+  "glyph": "♝",
+  "color": "#b8bec8",
+  "books": [
+   "mirror_dialogues",
+   "empty_shelves"
+  ],
+  "clarity": 24,
+  "program": [
+   {
+    "t": "attack",
+    "n": 7
+   }
+  ],
+  "actions": 1,
+  "intro": "Эхо повторяет вас, но звучит громче.",
+  "portrait": "f_skeptic",
+  "mirror": {
+   "mult": 1.0,
+   "mult2": 1.0,
+   "default": 7,
+   "fixed": 7
+  }
+ },
+ "rook_archivist": {
+  "name": "Эдвард Архивариус",
+  "glyph": "♜",
+  "color": "#7a6a55",
+  "books": [
+   "archive_ledger",
+   "pocket_logic",
+   "treatise_order"
+  ],
+  "boss": true,
+  "clarity": 45,
+  "program": [
+   {
+    "t": "attack",
+    "n": 6
+   },
+   {
+    "t": "shield",
+    "n": 8
+   },
+   {
+    "t": "attack",
+    "n": 7
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 12
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "rook_lanes"
+   }
+  ],
+  "program2": [
+   {
+    "t": "shield",
+    "n": 10
+   },
+   {
+    "t": "attack",
+    "n": 7
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 12
+   },
+   {
+    "t": "attack",
+    "n": 8
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "rook_lanes"
+   }
+  ],
+  "actions": 1,
+  "loot": [
+   "archive_ledger"
+  ],
+  "defeat": "Эдвард отходит в сторону и делает пометку в журнале.",
+  "intro": "Эдвард стоит в проходе, как стена каталожных ящиков, и что-то записывает в журнал.",
+  "portrait": "rook_archivist",
+  "game": "rook_lanes"
+ },
+ "bishop_commentator": {
+  "name": "Климент Август",
+  "glyph": "♝",
+  "color": "#8e6fb5",
+  "books": [
+   "commentary",
+   "whispering_folio",
+   "mirror_dialogues",
+   "treatise_order"
+  ],
+  "boss": true,
+  "clarity": 55,
+  "program": [
+   {
+    "t": "attack",
+    "n": 7
+   },
+   {
+    "t": "purge",
+    "n": 8
+   },
+   {
+    "t": "shield",
+    "n": 8
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 13
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "bishop_fire"
+   }
+  ],
+  "program2": [
+   {
+    "t": "purge",
+    "n": 9
+   },
+   {
+    "t": "attack",
+    "n": 8
+   },
+   {
+    "t": "shield",
+    "n": 8
+   },
+   {
+    "t": "attack",
+    "n": 9
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 14
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "bishop_fire"
+   }
+  ],
+  "actions": 1,
+  "loot": [
+   "commentary"
+  ],
+  "defeat": "Климент умолкает впервые за долгое время: ему нечего добавить.",
+  "intro": "Климент пишет на полях книги и не поднимает глаз, пока не допишет строку.",
+  "portrait": "bishop_commentator",
+  "game": "bishop_fire"
+ },
+ "knight_heretic": {
+  "name": "Каил Еретик",
+  "glyph": "♞",
+  "color": "#5a8fa8",
+  "books": [
+   "knight_move",
+   "laughing_codex",
+   "black_folio",
+   "whispering_folio"
+  ],
+  "boss": true,
+  "clarity": 65,
+  "program": [
+   {
+    "t": "muddle",
+    "n": 8
+   },
+   {
+    "t": "reshuffle",
+    "n": 8
+   },
+   {
+    "t": "shield",
+    "n": 8
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 16
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "knight_pedestals"
+   }
+  ],
+  "program2": [
+   {
+    "t": "reshuffle",
+    "n": 9
+   },
+   {
+    "t": "attack",
+    "n": 9
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 16
+   },
+   {
+    "t": "shield",
+    "n": 10
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "knight_pedestals"
+   }
+  ],
+  "actions": 1,
+  "loot": [
+   "knight_move"
+  ],
+  "defeat": "Каил спрыгивает с перил и отходит, не оглядываясь.",
+  "intro": "Каил сидит на перилах и смеётся над остальными Хранителями.",
+  "portrait": "knight_heretic",
+  "game": "knight_pedestals"
+ },
+ "queen_censor": {
+  "name": "Цензор Констанция",
+  "glyph": "♛",
+  "color": "#8a1f2a",
+  "books": [
+   "censor_list",
+   "great_index",
+   "revolt_manifesto",
+   "purge_order"
+  ],
+  "boss": true,
+  "clarity": 64,
+  "program": [
+   {
+    "t": "attack",
+    "n": 5
+   },
+   {
+    "t": "mute",
+    "n": 6
+   },
+   {
+    "t": "shield",
+    "n": 7
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 12
+   },
+   {
+    "t": "attack",
+    "n": 5
+   },
+   {
+    "t": "attack",
+    "n": 6
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "queen_cipher"
+   }
+  ],
+  "program2": [
+   {
+    "t": "attack",
+    "n": 7
+   },
+   {
+    "t": "attack",
+    "n": 8
+   },
+   {
+    "t": "shield",
+    "n": 8
+   },
+   {
+    "t": "windup",
+    "n": 0
+   },
+   {
+    "t": "heavy",
+    "n": 14
+   },
+   {
+    "t": "attack",
+    "n": 7
+   },
+   {
+    "t": "attack",
+    "n": 8
+   },
+   {
+    "t": "game",
+    "n": 0,
+    "game": "queen_cipher"
+   }
+  ],
+  "actions": 2,
+  "loot": [
+   "censor_list"
+  ],
+  "defeat": "Констанция роняет красный карандаш. Впервые в этих залах кто-то говорит без её разрешения.",
+  "intro": "Констанция держит красный карандаш и зачёркивает всё лишнее, не дочитав.",
+  "portrait": "queen_censor",
+  "game": "queen_cipher"
+ },
+ "librarian": {
+  "name": "Король Разиэль",
+  "glyph": "♚",
+  "color": "#111111",
+  "books": [
+   "catalog_of_catalogs",
+   "archive_ledger",
+   "commentary",
+   "knight_move",
+   "censor_list",
+   "great_index"
+  ],
+  "boss": true,
+  "clarity": 80,
+  "program": [
+   {
+    "t": "attack",
+    "n": 8
+   }
+  ],
+  "program2": [
+   {
+    "t": "attack",
+    "n": 8
+   }
+  ],
+  "actions": 1,
+  "loot": [],
+  "defeat": "",
+  "intro": "Король Разиэль сидит на троне в зале без ламп и ждёт.",
+  "portrait": "librarian",
+  "game": "librarian_echo",
+  "actions2": 2,
+  "mirror": {
+   "mult": 1.0,
+   "mult2": 1.0,
+   "default": 8,
+   "game_every": 4
+  }
+ }
+}
