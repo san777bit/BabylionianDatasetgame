@@ -22,7 +22,7 @@ func _ready() -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.own_world_3d = true
 	viewport.transparent_bg = true
-	viewport.msaa_3d = Viewport.MSAA_4X
+	viewport.msaa_3d = Viewport.MSAA_2X
 	add_child(viewport)
 	_view = TextureRect.new()
 	_view.texture = viewport.get_texture()
@@ -82,7 +82,7 @@ func _ready() -> void:
 func _fit() -> void:
 	if not is_inside_tree() or size.x < 1.0:
 		return
-	var k := get_global_transform_with_canvas().get_scale()
+	var k := FX.capped_scale(get_global_transform_with_canvas().get_scale())
 	viewport.size = Vector2i((size * k).round()).max(Vector2i.ONE)
 
 

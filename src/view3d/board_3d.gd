@@ -72,7 +72,7 @@ func _ready() -> void:
 	viewport = SubViewport.new()
 	FX.native_res(self, viewport)
 	viewport.own_world_3d = true
-	viewport.msaa_3d = Viewport.MSAA_4X
+	viewport.msaa_3d = Viewport.MSAA_2X
 	viewport.handle_input_locally = false
 	add_child(viewport)
 	world = Node3D.new()

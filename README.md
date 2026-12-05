@@ -75,6 +75,8 @@ godot --headless --path . -s res://tests/inspect_models.gd      # дерево �
 
 Windows: открыть проект в Godot 4.7, Project > Export > Windows Desktop (пресет в `export_presets.cfg`). Нужны шаблоны экспорта 4.7.2.
 
+Системные требования: Windows 10/11 x64, видеокарта с OpenGL 3.3 или Direct3D 11. Рендер Compatibility (OpenGL 3.3); если OpenGL-драйвер не работает, Godot сам переключается на ANGLE (Direct3D 11, `rendering/gl_compatibility/fallback_to_angle`). Принудительно: `BabylonianBoard.exe --rendering-driver opengl3_angle` (в архиве билда есть `BabylonianBoard_SafeMode_DirectX.bat`).
+
 ## Сторонние ассеты и лицензии
 
 | Ассет | Файлы | Источник | Лицензия |

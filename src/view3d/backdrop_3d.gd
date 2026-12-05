@@ -24,7 +24,7 @@ func setup(wing: int, hall_type: String, entries: Array, dark: bool = false) -> 
 	viewport = SubViewport.new()
 	FX.native_res(self, viewport)
 	viewport.own_world_3d = true
-	viewport.msaa_3d = Viewport.MSAA_4X
+	viewport.msaa_3d = Viewport.MSAA_2X
 	add_child(viewport)
 	world = Node3D.new()
 	viewport.add_child(world)

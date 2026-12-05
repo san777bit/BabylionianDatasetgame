@@ -142,7 +142,7 @@ static func make_view(n: int, view_size: Vector2) -> SubViewportContainer:
 	var vp := SubViewport.new()
 	vp.own_world_3d = true
 	vp.transparent_bg = true
-	vp.msaa_3d = Viewport.MSAA_4X
+	vp.msaa_3d = Viewport.MSAA_2X
 	box.add_child(vp)
 	var page := MeshInstance3D.new()
 	var pm := PlaneMesh.new()

@@ -188,11 +188,20 @@ static func apply_ink(view: CanvasItem) -> void:
 ## canvas items from a 1280x720 layout, so a stretched SubViewport would be 1280x720 and get
 ## upscaled (blurry, soft ink lines) on bigger windows. The container still draws it into its
 ## own rect; code that maps container points to viewport pixels must scale by vp.size / size.
+## 3D views render at most at 1.5x the 1280x720 layout (1920x1080 full screen): above that
+## (1440p, 4K) the pixel cost grows a lot and the ink lines gain little.
+const MAX_RENDER_SCALE := 1.5
+
+
+static func capped_scale(k: Vector2) -> Vector2:
+	return k.min(Vector2(MAX_RENDER_SCALE, MAX_RENDER_SCALE))
+
+
 static func native_res(view: SubViewportContainer, vp: SubViewport) -> void:
 	var fit := func() -> void:
 		if not is_instance_valid(view) or not view.is_inside_tree() or view.size.x < 1.0:
 			return
-		var k := view.get_global_transform_with_canvas().get_scale()
+		var k := capped_scale(view.get_global_transform_with_canvas().get_scale())
 		vp.size = Vector2i((view.size * k).round()).max(Vector2i.ONE)
 	# Deferred: the container resizes its viewport to the layout size first.
 	view.resized.connect(func() -> void: fit.call_deferred())
