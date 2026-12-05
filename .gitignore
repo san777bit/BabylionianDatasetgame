@@ -1,5 +1,5 @@
 .godot/
 .shots/
 .backup/
-export_presets.cfg
+build/
 *.tmp
