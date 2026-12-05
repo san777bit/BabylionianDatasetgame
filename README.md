@@ -69,4 +69,19 @@ godot --headless --path . -s res://tests/inspect_models.gd      # дерево �
 
 ## Что не делалось
 
-Сцены мини-игр боссов (этап 2). Звук и музыка. Финальные портреты и арены от художников.
+Сцены мини-игр боссов (этап 2).
+
+## Сборка
+
+Windows: открыть проект в Godot 4.7, Project > Export > Windows Desktop (пресет в `export_presets.cfg`). Нужны шаблоны экспорта 4.7.2.
+
+## Сторонние ассеты и лицензии
+
+| Ассет | Файлы | Источник | Лицензия |
+|---|---|---|---|
+| Звуковые эффекты | `assets/audio/sfx/` (исходники в `assets/audio/sfx/src/`, номер в имени файла = ID на freesound.org): 321083 benjaminnelan, 363172 runningmind, 442677 qubodup, 468927 malakme, 511402 kikevilaplana, 560002 weitoocool, 629181 amatsuuu, 867238 aldurim | [Freesound](https://freesound.org) | CC0 |
+| Музыка | `assets/audio/music/`: Journey to the East Rocks, Without, ratsrats, Snowfall, old_city | сторонние треки | CC0 |
+| Шрифт Bona Nova | `assets/fonts/BonaNova-*.ttf` | Google Fonts | SIL OFL 1.1 (`assets/fonts/OFL.txt`) |
+| Портреты главного героя и Королевы | `assets/portraits/hero_pawn_*.png`, `assets/portraits/queen_censor_*.png` | художник не из команды, Telegram [@l1ll1l1l1ll1ll1ll1lll](https://t.me/l1ll1l1l1ll1ll1ll1lll) | используются с согласия автора |
+
+Остальные арты, 3D-модели, код и тексты сделаны командой во время джема.
