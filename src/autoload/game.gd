@@ -43,6 +43,8 @@ var last_victory: Dictionary = {}
 var suppress_scenes: bool = false
 ## A dialog asked to open the Paths screen; the map opens it once the dialogs are done.
 var paths_request: bool = false
+## Dialog to show again once the Paths screen closes (the lair or sanctuary that sent the hero there).
+var after_paths: Dictionary = {}
 
 
 # --- run lifecycle -----------------------------------------------------------
@@ -58,6 +60,8 @@ func start_new_run(seed_in: int, heir: Dictionary = {}, with_tutorial: bool = tr
 	ending = {}
 	pending_debate = {}
 	last_victory = {}
+	after_paths = {}
+	paths_request = false
 	tutorial = with_tutorial
 	tut_seen = {}
 	_enter_wing(1)
@@ -227,7 +231,15 @@ func _lair_dialog(c: Vector2i) -> Dictionary:
 	if has_scene(eid + "_intro"):
 		start = {"text": "Подойти к Хранителю", "action": "scene", "data": eid + "_intro"}
 	return {"title": "Логово: " + String(e.get("name", "")), "text": String(e.get("intro", "")), "portrait": eid,
-		"choices": [start, {"text": "Ещё не время"}]}
+		"choices": [start] + _paths_choice("lair") + [{"text": "Ещё не время"}]}
+
+
+## "Spend the points" choice when the hero has unspent Paths points; `back` names the dialog that
+## reopens after the Paths screen closes ("lair", "sanctuary").
+func _paths_choice(back: String) -> Array:
+	if hero == null or not hero.paths_open or hero.unspent() <= 0:
+		return []
+	return [{"text": "Сначала вложить очки пути (%d)" % hero.unspent(), "action": "paths", "data": back}]
 
 
 ## Thesis a common opponent opens with: wing politics or a general topic (story.json "theses").
@@ -305,6 +317,7 @@ func _sanctuary_dialog(c: Vector2i) -> Dictionary:
 		choices.append({"text": "Отдохнуть: Ясность до максимума (%d)" % hero.max_clarity(), "action": "rest"})
 	else:
 		text += "\nВы уже отдыхали в этом святилище."
+	choices.append_array(_paths_choice("sanctuary"))
 	choices.append({"text": "Уйти"})
 	return {"title": "Святилище", "portrait": "event_sanctuary", "text": text, "choices": choices}
 
@@ -365,6 +378,11 @@ func _action(action: String, choice: Dictionary) -> Dictionary:
 			_resolve_branch(data)
 		"paths":
 			paths_request = true
+			match data:
+				"lair":
+					after_paths = _lair_dialog(pos)
+				"sanctuary":
+					after_paths = _sanctuary_dialog(pos)
 		"next_wing":
 			tutorial = false
 			var sfx := get_node_or_null("/root/Sfx")
@@ -438,6 +456,8 @@ func finish_debate(d: Debate) -> Dictionary:
 	pending_debate = {}
 	hero.absorb_combatant(d.hero)
 
+	if d.outcome != "won" and _respawn(eid, finale):
+		return {"text": "", "next": SCENE_MAP}
 	if finale:
 		_finish_run(d.outcome == "won", d.outcome, true, eid)
 		return {"text": "", "next": SCENE_ENDING}
@@ -476,9 +496,44 @@ func finish_debate(d: Debate) -> Dictionary:
 		queued_dialogs.append({"title": String(pt.get("title", "Пути")), "portrait": "flyuger",
 			"text": String(pt.get("text", "")),
 			"choices": [{"text": "Открыть пути (P)", "action": "paths"}, {"text": "Позже"}]})
-	queued_dialogs.push_front({"title": "Итог спора", "portrait": "event_result", "text": "\n".join(lines), "choices": [{"text": "Дальше"}]})
+	var res_choices: Array = [{"text": "Дальше"}]
+	if hero.paths_open and hero.unspent() > 0:
+		res_choices = [{"text": "Вложить очки пути (%d)" % hero.unspent(), "action": "paths"}, {"text": "Позже"}]
+	queued_dialogs.push_front({"title": "Итог спора", "portrait": "event_result", "text": "\n".join(lines), "choices": res_choices})
 	save_run()
 	return {"text": "\n".join(lines), "next": SCENE_MAP}
+
+
+## A lost debate costs one random book from the Shelf: the pawn wakes at the start of the current
+## wing (beaten halls stay beaten, the winner keeps its hall) with full Clarity and keeps its Paths.
+## A lost finale sends it back to the Black Hall door. With an empty Shelf the run ends (false).
+func _respawn(enemy_id: String, finale: bool) -> bool:
+	if hero.shelf.is_empty():
+		return false
+	var idx := dice.range_i(0, hero.shelf.size() - 1)
+	var lost_title := Books.title(hero.shelf[idx])
+	hero.remove_book(idx)
+	hero.clarity = hero.max_clarity()
+	var e := GameData.enemy(enemy_id)
+	var st: Dictionary = GameData.dict("story").get("respawn", {})
+	var left := hero.shelf.size()
+	var text := String(st.get("text", "")).format({"enemy": String(e.get("name", "")), "book": lost_title, "left": left})
+	if left == 0:
+		text += "\n\n" + String(st.get("last", ""))
+	add_log("Спор проигран: «%s» потеряна, пешка вернулась к началу крыла." % lost_title)
+	if finale:
+		var bh: Dictionary = GameData.dict("story").get("black_hall", {})
+		queued_dialogs.append({"title": "Флюгер", "portrait": "flyuger", "text": text, "choices": [{"text": "Дальше"}]})
+		queued_dialogs.append({"title": bh.get("title", ""), "text": bh.get("text", ""),
+			"choices": [{"text": "Войти в Чёрный Зал", "action": "finale"}]})
+	else:
+		pos = map.start
+		prev_pos = pos
+		refresh_reachable()
+		queued_dialogs.push_front({"title": String(st.get("title", "Нить оборвалась")), "portrait": "flyuger", "text": text,
+			"choices": [{"text": "Начать крыло заново"}]})
+	save_run()
+	return true
 
 
 ## Experience of a won debate goes to the shared Paths pool (a Guardian adds a bonus); the player

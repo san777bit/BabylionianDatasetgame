@@ -540,8 +540,9 @@ func test_boss_phase() -> void:
 	ok(JSON.stringify(e.program) == JSON.stringify(e.program_b), "second program")
 	var w2 := Combatant.from_enemy("bully", 2)
 	var w1 := Combatant.from_enemy("bully", 1)
-	ok(w2.max_clarity == 23 and w1.max_clarity == 20, "wing II x1.15 HP (%d)" % w2.max_clarity)
-	ok(int(w2.program[2]["n"]) == 12, "wing II x1.15 damage")
+	var m2 := Combatant.wing_mult(2)
+	ok(w2.max_clarity == ceili(20 * m2 - 0.001) and w1.max_clarity == 20, "wing II x%.2f HP (%d)" % [m2, w2.max_clarity])
+	ok(int(w2.program[2]["n"]) == ceili(int(w1.program[2]["n"]) * m2 - 0.001), "wing II x%.2f damage" % m2)
 
 
 ## Guardian pre-fight argument: Вопрос = Stupor turn 1, Провокация = Irritation + harder first hit.

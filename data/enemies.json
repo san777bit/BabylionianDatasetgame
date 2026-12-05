@@ -179,7 +179,7 @@
    "treatise_order"
   ],
   "boss": true,
-  "clarity": 45,
+  "clarity": 60,
   "program": [
    {
     "t": "attack",
@@ -333,7 +333,7 @@
    "whispering_folio"
   ],
   "boss": true,
-  "clarity": 65,
+  "clarity": 70,
   "program": [
    {
     "t": "muddle",
@@ -408,7 +408,7 @@
    "purge_order"
   ],
   "boss": true,
-  "clarity": 64,
+  "clarity": 60,
   "program": [
    {
     "t": "attack",
@@ -501,7 +501,7 @@
    "great_index"
   ],
   "boss": true,
-  "clarity": 80,
+  "clarity": 95,
   "program": [
    {
     "t": "attack",

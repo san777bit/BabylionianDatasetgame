@@ -15,6 +15,8 @@ var guide_panel: Control
 var hover_card: PanelContainer
 var hover_label: Label
 var _prev := {}
+## Looping glow on the Paths button while points wait to be spent.
+var _paths_glow: Tween
 
 
 func _ready() -> void:
@@ -69,7 +71,7 @@ func _ready() -> void:
 		shelf.visible = not dialog.visible)
 	paths_overlay = PathsOverlay.new()
 	add_child(paths_overlay)
-	paths_overlay.closed.connect(_refresh)
+	paths_overlay.closed.connect(_on_paths_closed)
 
 	Game.state_changed.connect(_refresh)
 	Game.log_added.connect(_on_log)
@@ -150,8 +152,7 @@ func _refresh() -> void:
 	var h := Game.hero
 	paths_btn.visible = h.paths_open
 	paths_btn.text = "Пути (P)" + ("  +%d" % h.unspent() if h.unspent() > 0 else "")
-	if h.unspent() > 0:
-		UI.primary(paths_btn)
+	_set_paths_glow(h.paths_open and h.unspent() > 0)
 	if Game.paths_request and not dialog.visible and Game.queued_dialogs.is_empty():
 		Game.paths_request = false
 		_open_paths.call_deferred()
@@ -165,7 +166,10 @@ func _refresh() -> void:
 func _refresh_guide() -> void:
 	var n := Game.steps_to_lair()
 	var txt := ""
-	if n <= 0:
+	var pts := Game.hero.unspent() if Game.hero.paths_open else 0
+	if pts > 0:
+		txt = "Очков пути: %d. Нажми P и вложи их, так как в кармане они в споре не помогут." % pts
+	elif n <= 0:
 		txt = "Логово рядом. Отдохни в святилище, если можешь."
 	elif Game.reachable.has(Game.map.lair):
 		txt = "Логово Хранителя в одном переходе. Золотой огонь — там."
@@ -208,6 +212,32 @@ func _on_cell(c: Vector2i) -> void:
 		return
 	_refresh()
 	if not d.is_empty():
+		dialog.show_dialog(d)
+	else:
+		_next_dialog()
+
+
+func _set_paths_glow(on: bool) -> void:
+	if on == (_paths_glow != null):
+		return
+	if on:
+		UI.primary(paths_btn)
+		_paths_glow = paths_btn.create_tween().set_loops()
+		_paths_glow.tween_property(paths_btn, "modulate", Color(1.35, 1.2, 0.85), 0.6).set_trans(Tween.TRANS_SINE)
+		_paths_glow.tween_property(paths_btn, "modulate", Color.WHITE, 0.6).set_trans(Tween.TRANS_SINE)
+	else:
+		_paths_glow.kill()
+		_paths_glow = null
+		paths_btn.modulate = Color.WHITE
+		paths_btn.theme_type_variation = ""
+
+
+## Back from the Paths: the lair or sanctuary that sent the hero there opens again.
+func _on_paths_closed() -> void:
+	_refresh()
+	if not Game.after_paths.is_empty() and not dialog.visible:
+		var d := Game.after_paths
+		Game.after_paths = {}
 		dialog.show_dialog(d)
 	else:
 		_next_dialog()

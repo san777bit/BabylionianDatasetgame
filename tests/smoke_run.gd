@@ -16,6 +16,7 @@ func _ready() -> void:
 	Settings.persist = false
 	Meta.reset()
 	run_rules()
+	run_respawn()
 	var wins := 0
 	var ended := 0
 	for s in [11, 22, 33, 44, 55, 66, 77, 88, 99]:
@@ -125,6 +126,39 @@ func run_rules() -> void:
 	check(Game.hero.shelf.size() == 2 and Game.hero.shelf[1]["id"] == "great_index" and int(Game.hero.shelf[1]["q"]) == 2, "Heir book starts on the shelf")
 	Game.abandon_run()
 	run_scenes()
+
+
+## Death (2026-12-05): a lost debate costs a book and restarts the wing; an empty Shelf ends the run.
+func run_respawn() -> void:
+	# A lost debate with books on the Shelf: one book is gone, the pawn is back at the wing start.
+	Game.start_new_run(4242, {}, false)
+	Game.queued_dialogs = []
+	Game.hero.add_book(Books.make("pocket_logic", 2))
+	var books_before := Game.hero.shelf.size()
+	Game.pos = Game.map.lair
+	Game.pending_debate = {"enemy": "rook_archivist", "boss": true}
+	var ld := Game.make_debate()
+	ld.hero.clarity = 0
+	ld.over = true
+	ld.outcome = "lost"
+	var lres := Game.finish_debate(ld)
+	check(lres["next"] == Game.SCENE_MAP and Game.ending.is_empty(), "a lost debate sends the pawn back to the map")
+	check(Game.hero.shelf.size() == books_before - 1 and Game.pos == Game.map.start, "a lost debate costs a book and returns to the wing start")
+	check(Game.hero.clarity == Game.hero.max_clarity() and Game.map.cell(Game.map.lair).get("type", "") == "lair", "full Clarity, the Guardian still waits")
+	Game.hero.shelf.clear()
+	Game.pending_debate = {"enemy": "bully", "boss": false}
+	var ld2 := Game.make_debate()
+	ld2.over = true
+	ld2.outcome = "lost"
+	check(Game.finish_debate(ld2)["next"] == Game.SCENE_ENDING and not Game.ending.is_empty(), "a lost debate with an empty Shelf ends the run")
+	# Unspent points: the lair offers to spend them first.
+	Game.start_new_run(4243, {}, false)
+	Game.hero.paths_open = true
+	Game.hero.points = 2
+	var lair_texts := ((Game._lair_dialog(Game.map.lair)["choices"] as Array).map(func(c: Dictionary) -> String: return String(c.get("action", ""))))
+	check(lair_texts.has("paths"), "the lair offers to spend unspent points")
+	Game.abandon_run()
+	Meta.reset()  # the empty-Shelf loss above counted as a run
 
 
 ## Scripted dialogs (story.json "scenes", design/DIALOGUES.md).
