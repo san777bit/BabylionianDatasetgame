@@ -1,4 +1,4 @@
-# Вавилонская Доска — прототип на Godot 4.7
+# Вавилонский датасет — прототип на Godot 4.7
 
 Играбельный забег по GDD.md v3: гекс-карта с движением фигур, споры на d20 (Довод, Алиби, Рикошет, Жертва), враги-Алгоритмы с видимым следующим намерением, Полка из 5 книг с Дешифровкой, три ветки, эволюция пешки до короля, финал с Библиотекарем, три концовки и Наследник. 3D-модели из `chess_pieces_recovered.blend` экспортированы в `assets/models/` и подключены: доска из тайлов залов, фигуры героя, боссы. Звука пока нет.
 
@@ -75,7 +75,7 @@ godot --headless --path . -s res://tests/inspect_models.gd      # дерево �
 
 Windows: открыть проект в Godot 4.7, Project > Export > Windows Desktop (пресет в `export_presets.cfg`). Нужны шаблоны экспорта 4.7.2.
 
-Системные требования: Windows 10/11 x64, видеокарта с OpenGL 3.3 или Direct3D 11. Рендер Compatibility (OpenGL 3.3); если OpenGL-драйвер не работает, Godot сам переключается на ANGLE (Direct3D 11, `rendering/gl_compatibility/fallback_to_angle`). Принудительно: `BabylonianBoard.exe --rendering-driver opengl3_angle` (в архиве билда есть `BabylonianBoard_SafeMode_DirectX.bat`).
+Системные требования: Windows 10/11 x64, видеокарта с OpenGL 3.3 или Direct3D 11. Рендер Compatibility (OpenGL 3.3); если OpenGL-драйвер не работает, Godot сам переключается на ANGLE (Direct3D 11, `rendering/gl_compatibility/fallback_to_angle`). Принудительно: `BabylonianDataset.exe --rendering-driver opengl3_angle` (в архиве билда есть `BabylonianDataset_SafeMode_DirectX.bat`).
 
 ## Сторонние ассеты и лицензии
 

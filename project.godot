@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Babylonian Board"
-config/description="Вавилонская Доска: roguelite-прототип"
+config/name="Babylonian Dataset"
+config/description="Вавилонский датасет: roguelite-прототип"
 run/main_scene="res://src/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7")
 

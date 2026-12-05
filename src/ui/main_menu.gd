@@ -104,7 +104,7 @@ func _header() -> void:
 		plate.custom_minimum_size = Vector2(0, 150)
 		body.add_child(plate)
 	else:
-		var t := UI.heading("Вавилонская Доска", 44, Color("#5a2a12") if _book else UI.ACCENT)
+		var t := UI.heading("Вавилонский датасет", 44, Color("#5a2a12") if _book else UI.ACCENT)
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(t)
 	var s := UI.label("Пешка-читатель в бесконечной шестиугольной Библиотеке", 15, _dim())
